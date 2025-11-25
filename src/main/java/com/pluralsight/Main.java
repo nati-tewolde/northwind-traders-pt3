@@ -33,8 +33,8 @@ public class Main {
             scanner.nextLine();
 
             switch (choice) {
-                case 1 -> displayProducts(scanner, username, password);
-                case 2 -> displayCustomers(scanner, username, password);
+                case 1 -> displayProducts(username, password);
+                case 2 -> displayCustomers(username, password);
                 case 0 -> System.out.println("\nExiting application.");
                 default -> System.out.println("\nInvalid input.");
             }
@@ -43,7 +43,7 @@ public class Main {
         scanner.close();
     }
 
-    public static void displayProducts (Scanner scanner, String username, String password) {
+    public static void displayProducts (String username, String password) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         ResultSet resultSet = null;
@@ -78,7 +78,7 @@ public class Main {
                 System.out.printf("%-2d | %-35s | %6.2f | %5d%n", id, name, price, stock);
             }
 
-        } catch (Exception e) {
+        } catch (ClassNotFoundException | SQLException e) {
             e.printStackTrace();
         } finally {
             if (resultSet != null) {
@@ -108,7 +108,7 @@ public class Main {
     }
 
 
-    public static void displayCustomers (Scanner scanner, String username, String password) {
+    public static void displayCustomers (String username, String password) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         ResultSet resultSet = null;
@@ -147,7 +147,7 @@ public class Main {
                         contact, company, city, country, phone);
             }
 
-        } catch (Exception e) {
+        } catch (ClassNotFoundException | SQLException e) {
             e.printStackTrace();
         } finally {
             if (resultSet != null) {
@@ -175,5 +175,4 @@ public class Main {
             }
         }
     }
-
 }
